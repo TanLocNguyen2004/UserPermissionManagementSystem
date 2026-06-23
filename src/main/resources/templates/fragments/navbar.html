@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="navbar">
+    <div class="topbar-title">
+        <strong>Hệ thống quản lý phân quyền</strong>
+        <div class="small text-muted">Quản lý người dùng, nhóm và quyền truy cập màn hình</div>
+    </div>
+    <div class="topbar-user" th:if="${currentUser != null}">
+        <div class="topbar-user-avatar" th:text="${#strings.toUpperCase(#strings.substring(currentUser.fullName, 0, 1))}">A</div>
+        <div class="topbar-user-info">
+            <div class="topbar-user-name" th:text="${currentUser.fullName}">Admin User</div>
+            <div class="topbar-user-id" th:text="${currentUser.userId}">admin</div>
+            <div class="topbar-user-groups" th:if="${currentUser.groups != null and !currentUser.groups.isEmpty()}">
+                <span class="topbar-group-badge"
+                      th:each="group : ${currentUser.groups}"
+                      th:text="${group.groupCode}">ROLE_ADMIN</span>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>

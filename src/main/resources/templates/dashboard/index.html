@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>User Permission Management</title>
+</head>
+
+<body>
+    <section>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">Các màn hình bạn được phép truy cập.</p>
+            </div>
+            <span class="badge badge-soft px-3 py-2"
+                th:text="${user.active} ? #{user.status.active} : #{user.status.inactive}">Active</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small mb-1">User ID</div>
+                        <div class="fw-bold" th:text="${user.userId}">admin</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small mb-1">Họ tên</div>
+                        <div class="fw-bold" th:text="${user.fullName}">Admin User</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted small mb-1">Nhóm</div>
+                        <span class="badge text-bg-secondary me-1" th:each="group : ${user.groups}"
+                            th:text="${group.groupCode}">ROLE_ADMIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <strong>Màn hình có quyền xem</strong>
+            </div>
+            <div class="card-body">
+                <div th:if="${#lists.isEmpty(accessibleScreens)}" class="text-muted">
+                    Bạn chưa có quyền xem màn hình chức năng nào.
+                </div>
+                <div class="row g-3" th:if="${!#lists.isEmpty(accessibleScreens)}">
+                    <div class="col-md-4" th:each="screen : ${accessibleScreens}">
+                        <a class="card h-100 text-reset"
+                            th:href="@{/screen/{slug}(slug=${@slugHelper.screenCodeToSlug(screen.screenCode)})}">
+                            <div class="card-body">
+                                <div class="fw-bold" th:text="${screen.screenName}">Màn hình A</div>
+                                <div class="small text-muted" th:text="${screen.screenCode}">SCREEN_A</div>
+                                <p class="mb-0 mt-2 text-muted" th:text="${screen.description}">Mô tả</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${screen.screenName}">Màn hình</title>
+</head>
+<body>
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="page-title" th:text="${screen.screenName}">Màn hình A</h1>
+            <p class="page-subtitle">
+                <span th:text="${screen.screenCode}">SCREEN_A</span>
+                <span th:if="${screen.description != null and !screen.description.isBlank()}"> - </span>
+                <span th:if="${screen.description != null and !screen.description.isBlank()}"
+                      th:text="${screen.description}">Mô tả</span>
+            </p>
+        </div>
+        <span class="badge px-3 py-2" th:classappend="${canEdit ? ' text-bg-success' : ' text-bg-secondary'}"
+              th:text="${canEdit} ? #{screen.detail.viewEdit} : #{screen.detail.viewOnly}">View</span>
+    </div>
+
+    <div th:if="${!canEdit}" class="alert alert-info">
+        Bạn có quyền xem màn hình này, nhưng chưa có quyền chỉnh sửa nên các thao tác thay đổi dữ liệu bị khóa.
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="screen-toolbar mb-3">
+                <button class="btn btn-primary" type="button" th:disabled="${!canEdit}">Thêm mới</button>
+                <button class="btn btn-outline-primary" type="button" th:disabled="${!canEdit}">Sửa</button>
+                <button class="btn btn-outline-danger" type="button" th:disabled="${!canEdit}">Xóa</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Mã dữ liệu</th>
+                        <th>Nội dung</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td th:text="${screen.screenCode + '-001'}">SCREEN_A-001</td>
+                        <td>Bản ghi demo phục vụ kiểm thử quyền truy cập.</td>
+                        <td><span class="badge text-bg-success">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td th:text="${screen.screenCode + '-002'}">SCREEN_A-002</td>
+                        <td>Dòng dữ liệu mẫu để trình bày trên giao diện báo cáo.</td>
+                        <td><span class="badge text-bg-secondary">Readonly</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

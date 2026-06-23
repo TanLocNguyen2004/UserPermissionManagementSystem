@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Quản lý màn hình</title>
+</head>
+<body>
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="page-title">Quản lý màn hình</h1>
+            <p class="page-subtitle">Quản lý danh mục màn hình/chức năng dùng cho phân quyền động.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/screens/create}">Tạo màn hình</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form class="row g-2 mb-3" method="get" th:action="@{/admin/screens}">
+                <div class="col-md-10">
+                    <input class="form-control" type="search" name="keyword" th:value="${keyword}"
+                           placeholder="Tìm theo mã màn hình, tên màn hình hoặc mô tả">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-outline-secondary" type="submit">Tìm kiếm</button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Mã màn hình</th>
+                        <th>Tên màn hình</th>
+                        <th>URL test</th>
+                        <th>Mô tả</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="screen : ${screens}">
+                        <td class="fw-semibold" th:text="${screen.screenCode}">SCREEN_A</td>
+                        <td th:text="${screen.screenName}">Màn hình A</td>
+                        <td>
+                            <a th:href="@{/screen/{slug}(slug=${@slugHelper.screenCodeToSlug(screen.screenCode)})}"
+                               th:text="${'/screen/' + @slugHelper.screenCodeToSlug(screen.screenCode)}">/screen/screen-a</a>
+                        </td>
+                        <td th:text="${screen.description}">Mô tả</td>
+                        <td>
+                            <div class="actions justify-content-end">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   th:href="@{/admin/screens/{id}/edit(id=${screen.id})}">Sửa</a>
+                                <form th:action="@{/admin/screens/{id}/delete(id=${screen.id})}" method="post"
+                                      th:onsubmit="|return confirm('#{screen.confirm.delete}')|">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(screens)}">
+                        <td colspan="5" class="text-center text-muted py-4">Chưa có màn hình nào.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${mode == 'create'} ? #{screen.create.title} : #{screen.edit.title}">Màn hình</title>
+</head>
+<body>
+<section>
+    <div class="mb-4">
+        <h1 class="page-title" th:text="${mode == 'create'} ? #{screen.create.title} : #{screen.edit.title}">Tạo màn hình</h1>
+        <p class="page-subtitle">Mã màn hình nên dùng dạng SCREEN_A, SCREEN_B, SCREEN_C.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{${actionUrl}}" th:object="${screenRequest}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="screenCode">Mã màn hình</label>
+                        <input id="screenCode" type="text" class="form-control"
+                               th:field="*{screenCode}"
+                               th:classappend="${#fields.hasErrors('screenCode')} ? ' is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{screenCode}">Lỗi</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="screenName">Tên màn hình</label>
+                        <input id="screenName" type="text" class="form-control"
+                               th:field="*{screenName}"
+                               th:classappend="${#fields.hasErrors('screenName')} ? ' is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{screenName}">Lỗi</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="description">Mô tả</label>
+                        <textarea id="description" class="form-control" rows="3"
+                                  th:field="*{description}"
+                                  th:classappend="${#fields.hasErrors('description')} ? ' is-invalid'"></textarea>
+                        <div class="invalid-feedback" th:errors="*{description}">Lỗi</div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/admin/screens}">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

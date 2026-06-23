@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Thành viên nhóm</title>
+</head>
+<body>
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 class="page-title">Thành viên nhóm</h1>
+            <p class="page-subtitle">
+                <span th:text="${group.groupCode}">ROLE_HR</span>
+                <span> - </span>
+                <span th:text="${group.groupName}">HR</span>
+            </p>
+        </div>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/groups}">Quay lại</a>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form class="row g-2" th:action="@{/admin/groups/{id}/members/add(id=${group.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="col-md-10">
+                    <select class="form-select" name="userId" required>
+                        <option value="">Chọn người dùng để thêm vào nhóm</option>
+                        <option th:each="user : ${availableUsers}"
+                                th:value="${user.id}"
+                                th:text="${user.userId + ' - ' + user.fullName}">hr01 - HR User</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-primary" type="submit"
+                            th:disabled="${#lists.isEmpty(availableUsers)}">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="user : ${members}">
+                        <td class="fw-semibold" th:text="${user.userId}">hr01</td>
+                        <td th:text="${user.fullName}">HR User</td>
+                        <td th:text="${user.email}">hr01@example.com</td>
+                        <td>
+                            <span th:if="${user.active}" class="badge text-bg-success">Active</span>
+                            <span th:unless="${user.active}" class="badge text-bg-danger">Inactive</span>
+                        </td>
+                        <td>
+                            <form class="d-flex justify-content-end"
+                                  th:if="${group.groupCode != 'ROLE_ADMIN' or currentUser == null or user.id != currentUser.id}"
+                                  th:action="@{/admin/groups/{id}/members/{userId}/remove(id=${group.id},userId=${user.id})}"
+                                  method="post"
+                                  th:onsubmit="|return confirm('#{group.members.confirm.remove}')|">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Loại khỏi nhóm</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(members)}">
+                        <td colspan="5" class="text-center text-muted py-4">Nhóm chưa có thành viên.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
